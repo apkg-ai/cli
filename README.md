@@ -153,7 +153,7 @@ cargo clippy --all-targets
 cargo audit
 ```
 
-CI runs formatting, clippy, tests, coverage, and `cargo audit` on every pull request (`.github/workflows/quality-gates.yml`). Releases are built for six target triples and attached to GitHub Releases automatically (`.github/workflows/release-assets.yml`).
+CI checks commit messages and runs formatting, clippy, tests, coverage, and `cargo audit` on every pull request (`.github/workflows/quality-gates.yml`). Releases are built for six target triples and attached to GitHub Releases automatically (`.github/workflows/release-assets.yml`).
 
 ## License
 

@@ -16,6 +16,30 @@ permissions:
   contents: read
 
 jobs:
+  commit-sentinel:
+    name: Commit Sentinel
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04-arm
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: Validate PR Commits
+        uses: silverwalls-labs/commit-sentinel-action@9d147c11244406077588ee954ddd24d006704f3d # main 2027-01-01
+        with:
+          version: 0.7.2
+          base: origin/${{ github.event.pull_request.base.ref }}
+          config: commit-sentinel.config.json
+
   fmt:
     runs-on: ubuntu-24.04
     steps:
